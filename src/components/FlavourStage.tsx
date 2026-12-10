@@ -7,7 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import gsap from 'gsap';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   BOTTLE_PARALLAX_DEPTH,
   FLAVOURS,
@@ -774,9 +774,12 @@ export function FlavourStage({
               type="button"
               onClick={onPrev}
               aria-label="Previous flavour"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/25 transition-transform duration-200 hover:scale-105 hover:border-current/60 active:scale-95 cursor-pointer"
+              className="frosted-glass-btn group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full cursor-pointer"
             >
-              <ChevronLeft className="h-5 w-5 stroke-[2]" aria-hidden="true" />
+              <ChevronLeft
+                className="h-5 w-5 stroke-[2.1] transition-transform duration-180 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
             </button>
 
             {/* Counter + Feature Label + Tagline on Desktop/Tablet */}
@@ -819,9 +822,19 @@ export function FlavourStage({
             <button
               type="button"
               onClick={onShopNow}
-              className="shop-pill-btn rounded-full px-7 py-3 sm:px-9 sm:py-3.5 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] cursor-pointer"
+              className="chilled-cta-btn group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3 sm:px-10 text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.2em] cursor-pointer"
             >
-              Shop Now
+              <span aria-hidden="true" className="chilled-cta-sheen">
+                <span className="chilled-cta-fizz-dot bottom-1.5 left-7 h-1 w-1" />
+                <span className="chilled-cta-fizz-dot bottom-2 left-12 h-1.5 w-1.5 [animation-delay:90ms]" />
+                <span className="chilled-cta-fizz-dot bottom-2 right-11 h-1 w-1 [animation-delay:140ms]" />
+                <span className="chilled-cta-fizz-dot bottom-1.5 right-6 h-1.5 w-1.5 [animation-delay:50ms]" />
+              </span>
+              <span>Shop Now</span>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 stroke-[2.2] transition-transform duration-180 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </button>
           </div>
 
@@ -831,9 +844,12 @@ export function FlavourStage({
               type="button"
               onClick={onNext}
               aria-label="Next flavour"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/25 transition-transform duration-200 hover:scale-105 hover:border-current/60 active:scale-95 cursor-pointer"
+              className="frosted-glass-btn group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full cursor-pointer"
             >
-              <ChevronRight className="h-5 w-5 stroke-[2]" aria-hidden="true" />
+              <ChevronRight
+                className="h-5 w-5 stroke-[2.1] transition-transform duration-180 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>

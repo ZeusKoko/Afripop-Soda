@@ -80,6 +80,9 @@ export default function App() {
     '--flavour-text': activeFlavour.text,
     '--pill-bg': activeFlavour.pillBg,
     '--pill-text': activeFlavour.pillText,
+    '--cta-shimmer': activeFlavour.ctaShimmer,
+    '--cta-rim': activeFlavour.ctaRim,
+    '--cta-glow': activeFlavour.ctaGlow,
   } as CSSProperties;
 
   return (

@@ -54,6 +54,9 @@ export interface FlavourSpec {
   text: string;
   pillBg: string;
   pillText: string;
+  ctaShimmer: string;
+  ctaRim: string;
+  ctaGlow: string;
   bottleSrc: string;
   bottleAlt: string;
   /** [minX, minY, contentW, contentH] inside 447x559 transparent canvas */
@@ -84,9 +87,12 @@ export const FLAVOURS: readonly FlavourSpec[] = [
     text: '#461810',
     pillBg: '#461810',
     pillText: '#FFF8F4',
+    ctaShimmer: '#F29D6B',
+    ctaRim: '#FFD9C8',
+    ctaGlow: 'rgba(242, 134, 84, 0.46)',
     bottleSrc: `${ASSET_BASE}/flavours/cola/bottle.webp`,
     bottleAlt: 'AfriPop Cola 300 ml chilled soda bottle with red cap and condensation droplets',
-    bottleBox: [141, 32, 163, 508],
+    bottleBox: [144, 30, 160, 500],
     shadowSpread: 1.0,
     elements: [
       {
@@ -262,9 +268,12 @@ export const FLAVOURS: readonly FlavourSpec[] = [
     text: '#5A2A06',
     pillBg: '#5A2A06',
     pillText: '#FFFBF5',
+    ctaShimmer: '#FFB247',
+    ctaRim: '#FFF1D9',
+    ctaGlow: 'rgba(255, 162, 48, 0.46)',
     bottleSrc: `${ASSET_BASE}/flavours/orange/bottle.webp`,
     bottleAlt: 'AfriPop Orange 300 ml sparkling citrus soda bottle',
-    bottleBox: [140, 35, 162, 487],
+    bottleBox: [140, 30, 167, 500],
     shadowSpread: 1.0,
     elements: [
       {
@@ -441,9 +450,12 @@ export const FLAVOURS: readonly FlavourSpec[] = [
     text: '#4A270B',
     pillBg: '#4A270B',
     pillText: '#FFF9F2',
+    ctaShimmer: '#F6B856',
+    ctaRim: '#FFEDD4',
+    ctaGlow: 'rgba(240, 168, 56, 0.45)',
     bottleSrc: `${ASSET_BASE}/flavours/ginger/bottle.webp`,
     bottleAlt: 'AfriPop Ginger 300 ml spiced ginger beer bottle',
-    bottleBox: [143, 45, 160, 492],
+    bottleBox: [142, 30, 164, 500],
     shadowSpread: 1.0,
     elements: [
       {
@@ -620,9 +632,12 @@ export const FLAVOURS: readonly FlavourSpec[] = [
     text: '#1B3B14',
     pillBg: '#1B3B14',
     pillText: '#F8FFF2',
+    ctaShimmer: '#B7F462',
+    ctaRim: '#EEFFD6',
+    ctaGlow: 'rgba(130, 224, 72, 0.44)',
     bottleSrc: `${ASSET_BASE}/flavours/lemon-lime/bottle.webp`,
     bottleAlt: 'AfriPop Lemon Lime 300 ml crisp citrus soda bottle',
-    bottleBox: [142, 32, 163, 503],
+    bottleBox: [141, 30, 166, 500],
     shadowSpread: 1.0,
     elements: [
       {
@@ -799,9 +814,12 @@ export const FLAVOURS: readonly FlavourSpec[] = [
     text: '#2D194A',
     pillBg: '#2D194A',
     pillText: '#FAF7FF',
+    ctaShimmer: '#C996FF',
+    ctaRim: '#F2E8FF',
+    ctaGlow: 'rgba(176, 114, 245, 0.46)',
     bottleSrc: `${ASSET_BASE}/flavours/blackcurrant/bottle.webp`,
     bottleAlt: 'AfriPop Blackcurrant 300 ml rich berry soda bottle',
-    bottleBox: [144, 41, 158, 490],
+    bottleBox: [141, 30, 166, 500],
     shadowSpread: 1.0,
     elements: [
       {

@@ -74,7 +74,7 @@ export function ActionModal({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="afripop-modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-[440px] rounded-3xl border border-black/10 bg-[#FAF7F3] p-6 sm:p-7 text-[#24130D] shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-xs"
+      className="m-auto w-[calc(100%-2rem)] max-w-[440px] rounded-3xl border border-black/10 bg-[#FAF7F3] p-6 sm:p-7 text-[#24130D] shadow-2xl backdrop:bg-black/48"
     >
       {kind === 'shop' && (
         <div>
@@ -94,9 +94,9 @@ export function ActionModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2 text-[#462920] hover:bg-black/5 cursor-pointer"
+              className="frosted-modal-disc inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#462920] cursor-pointer"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -111,7 +111,7 @@ export function ActionModal({
                 type="button"
                 onClick={() => setPackQty((q) => Math.max(1, q - 1))}
                 aria-label="Decrease bottle quantity"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black/5 cursor-pointer"
+                className="frosted-modal-disc flex h-9 w-9 items-center justify-center rounded-full cursor-pointer"
               >
                 <Minus className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -120,7 +120,7 @@ export function ActionModal({
                 type="button"
                 onClick={() => setPackQty((q) => Math.min(24, q + 1))}
                 aria-label="Increase bottle quantity"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black/5 cursor-pointer"
+                className="frosted-modal-disc flex h-9 w-9 items-center justify-center rounded-full cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -142,13 +142,10 @@ export function ActionModal({
                 onAddBottle(activeFlavour.id, packQty);
                 onClose();
               }}
-              className="rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-150 hover:scale-[1.02] cursor-pointer"
-              style={{
-                backgroundColor: activeFlavour.pillBg,
-                color: activeFlavour.pillText,
-              }}
+              className="chilled-cta-btn inline-flex min-h-[46px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer"
             >
-              Add to Bag
+              <span aria-hidden="true" className="chilled-cta-sheen" />
+              <span>Add to Bag</span>
             </button>
           </div>
         </div>
@@ -164,9 +161,9 @@ export function ActionModal({
               type="button"
               onClick={onClose}
               aria-label="Close bag"
-              className="rounded-full p-2 text-[#462920] hover:bg-black/5 cursor-pointer"
+              className="frosted-modal-disc inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#462920] cursor-pointer"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -202,7 +199,7 @@ export function ActionModal({
                           type="button"
                           onClick={() => onUpdateQty(item.id, -1)}
                           aria-label={`Remove one ${item.name}`}
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black/5 cursor-pointer"
+                          className="frosted-modal-disc flex h-8 w-8 items-center justify-center rounded-full cursor-pointer"
                         >
                           <Minus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -211,7 +208,7 @@ export function ActionModal({
                           type="button"
                           onClick={() => onUpdateQty(item.id, 1)}
                           aria-label={`Add one ${item.name}`}
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black/5 cursor-pointer"
+                          className="frosted-modal-disc flex h-8 w-8 items-center justify-center rounded-full cursor-pointer"
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -233,13 +230,10 @@ export function ActionModal({
                     onClearCart();
                     setOrderDone(true);
                   }}
-                  className="rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer"
-                  style={{
-                    backgroundColor: activeFlavour.pillBg,
-                    color: activeFlavour.pillText,
-                  }}
+                  className="chilled-cta-btn inline-flex min-h-[46px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer"
                 >
-                  Reserve Order
+                  <span aria-hidden="true" className="chilled-cta-sheen" />
+                  <span>Reserve Order</span>
                 </button>
               </div>
             </>
@@ -257,9 +251,9 @@ export function ActionModal({
               type="button"
               onClick={onClose}
               aria-label="Close registration modal"
-              className="rounded-full p-2 text-[#462920] hover:bg-black/5 cursor-pointer"
+              className="frosted-modal-disc inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#462920] cursor-pointer"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -308,13 +302,10 @@ export function ActionModal({
               </div>
               <button
                 type="submit"
-                className="w-full rounded-full py-3 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer"
-                style={{
-                  backgroundColor: activeFlavour.pillBg,
-                  color: activeFlavour.pillText,
-                }}
+                className="chilled-cta-btn inline-flex min-h-[46px] w-full items-center justify-center whitespace-nowrap rounded-full py-3 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer"
               >
-                Create Account
+                <span aria-hidden="true" className="chilled-cta-sheen" />
+                <span>Create Account</span>
               </button>
             </form>
           )}

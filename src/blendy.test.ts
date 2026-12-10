@@ -63,6 +63,12 @@ test('all 5 flavour themes satisfy WCAG AA (>= 4.5:1) contrast on background, gl
       pillContrast >= 7.0,
       `${f.name} pill (${f.pillBg}) vs text (${f.pillText}) contrast=${pillContrast} < 7.0`
     );
+    assert.match(f.ctaShimmer, /^#[0-9A-Fa-f]{6}$/, `${f.name} ctaShimmer must be a valid 6-digit hex color`);
+    assert.match(f.ctaRim, /^#[0-9A-Fa-f]{6}$/, `${f.name} ctaRim must be a valid 6-digit hex color`);
+    assert.ok(f.ctaGlow.startsWith('rgba('), `${f.name} ctaGlow must be an rgba glow color`);
+    assert.equal(NO_HYPHEN_DASH_REGEX.test(f.ctaShimmer), false);
+    assert.equal(NO_HYPHEN_DASH_REGEX.test(f.ctaRim), false);
+    assert.equal(NO_HYPHEN_DASH_REGEX.test(f.ctaGlow), false);
   }
 });
 

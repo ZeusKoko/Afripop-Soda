@@ -93,17 +93,20 @@ export function HeaderNav({
         </a>
 
         {/* Top Right Cart Icon + Badge & Register */}
-        <div className="pointer-events-auto flex items-center gap-3 sm:gap-5 min-[769px]:order-3">
-          <button
-            type="button"
-            onClick={onOpenCart}
-            aria-label={`Open shopping bag, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-            className="relative inline-flex items-center justify-center rounded-full p-2 min-w-[40px] min-h-[40px] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <ShoppingBag className="h-[20px] w-[20px] stroke-[2.1]" aria-hidden="true" />
+        <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-4 min-[769px]:order-3">
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label={`Open shopping bag, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+              className="frosted-glass-btn inline-flex h-11 w-11 items-center justify-center rounded-full cursor-pointer"
+            >
+              <ShoppingBag className="h-[19px] w-[19px] stroke-[2.1]" aria-hidden="true" />
+            </button>
             <span
               data-testid="cart-badge"
-              className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none tabular-nums shadow-sm"
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-full border border-white/75 px-1 text-[10px] font-bold leading-none tabular-nums shadow-sm"
               style={{
                 backgroundColor: 'var(--pill-bg)',
                 color: 'var(--pill-text)',
@@ -111,12 +114,12 @@ export function HeaderNav({
             >
               {cartCount}
             </span>
-          </button>
+          </div>
 
           <button
             type="button"
             onClick={onOpenRegister}
-            className="rounded-full px-3 py-1.5 text-[13px] sm:text-[14px] font-semibold tracking-[0.02em] transition-opacity duration-200 hover:opacity-75 cursor-pointer"
+            className="frosted-glass-btn inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 sm:px-5 text-[12.5px] sm:text-[13.5px] font-semibold tracking-[0.03em] cursor-pointer"
           >
             Register
           </button>

@@ -42,6 +42,30 @@
   initial-value: #461810;
 }
 
+@property --pill-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #461810;
+}
+
+@property --pill-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #FFF8F4;
+}
+
+@property --cta-shimmer {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #F29D6B;
+}
+
+@property --cta-rim {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #FFD9C8;
+}
+
 .afripop-stage {
   background-color: var(--flavour-bg);
   color: var(--flavour-text);
@@ -140,30 +164,261 @@
   will-change: transform, opacity;
 }
 
-.shop-pill-btn {
-  background-color: var(--pill-bg);
+@keyframes chilled-rim-breath {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.018);
+  }
+}
+
+@keyframes fizz-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) scale(0.75);
+  }
+  35% {
+    opacity: 0.85;
+    transform: translate3d(0, -1px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1px, -11px, 0) scale(0.65);
+  }
+}
+
+/* Primary appetizing liquid-glass pill with chilled rim breath & hover fizz sweep */
+.chilled-cta-btn {
+  position: relative;
+  isolation: isolate;
   color: var(--pill-text);
-  box-shadow: 0 10px 24px -6px rgba(18, 8, 4, 0.28);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 400ms ease,
-    color 400ms ease;
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 46%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    var(--pill-bg);
+  border: 1.5px solid color-mix(in srgb, var(--cta-rim) 68%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 12px 26px -8px rgba(18, 8, 4, 0.38),
+    0 0 20px -5px var(--cta-glow);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    --pill-bg 420ms ease,
+    --pill-text 420ms ease,
+    --cta-shimmer 420ms ease,
+    --cta-rim 420ms ease;
 }
 
-.shop-pill-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -4px rgba(18, 8, 4, 0.34),
-    0 0 22px 2px rgba(255, 255, 255, 0.36);
+.chilled-cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--cta-rim) 72%, transparent),
+    0 0 22px 2px var(--cta-glow);
+  animation: chilled-rim-breath 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.shop-pill-btn:active {
-  transform: translateY(0px) scale(0.985);
+.chilled-cta-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chilled-cta-sheen::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 58%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    color-mix(in srgb, var(--cta-shimmer) 36%, transparent) 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    color-mix(in srgb, var(--cta-rim) 34%, transparent) 68%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate3d(-155%, 0, 0) skewX(-20deg);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  will-change: transform, opacity;
+}
+
+.chilled-cta-fizz-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    var(--cta-rim) 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chilled-cta-btn:hover,
+.chilled-cta-btn:focus-visible {
+  transform: translate3d(0, -2px, 0) scale(1.022);
+  border-color: var(--cta-rim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 32px -6px rgba(18, 8, 4, 0.44),
+    0 0 28px 0px var(--cta-glow);
+}
+
+.chilled-cta-btn:hover::after,
+.chilled-cta-btn:focus-visible::after {
+  animation-play-state: paused;
+  opacity: 0.92;
+  transform: scale(1.015);
+}
+
+.chilled-cta-btn:hover .chilled-cta-sheen::before,
+.chilled-cta-btn:focus-visible .chilled-cta-sheen::before {
+  opacity: 1;
+  transform: translate3d(260%, 0, 0) skewX(-20deg);
+}
+
+.chilled-cta-btn:hover .chilled-cta-fizz-dot,
+.chilled-cta-btn:focus-visible .chilled-cta-fizz-dot {
+  animation: fizz-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.chilled-cta-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.97);
+  transition-duration: 90ms;
+}
+
+/* Unified frosted glass controls for header bag, register, and carousel arrows */
+.frosted-glass-btn {
+  position: relative;
+  overflow: hidden;
+  color: var(--flavour-text);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 16px -6px rgba(18, 8, 4, 0.22);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frosted-glass-btn::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 65%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    color-mix(in srgb, var(--cta-shimmer) 26%, transparent) 36%,
+    rgba(255, 255, 255, 0.62) 52%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.frosted-glass-btn:hover,
+.frosted-glass-btn:focus-visible {
+  transform: translate3d(0, -1.5px, 0) scale(1.03);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  border-color: color-mix(in srgb, var(--cta-rim) 84%, white);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 22px -6px rgba(18, 8, 4, 0.28),
+    0 0 16px -4px var(--cta-glow);
+}
+
+.frosted-glass-btn:hover::before,
+.frosted-glass-btn:focus-visible::before {
+  opacity: 0.9;
+  transform: translate3d(250%, 0, 0) skewX(-20deg);
+}
+
+.frosted-glass-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+/* Modal light chilled disc buttons (steppers & close) */
+.frosted-modal-disc {
+  background: linear-gradient(180deg, #ffffff 0%, #f1ebe4 100%);
+  border: 1px solid rgba(36, 19, 13, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(24, 10, 6, 0.08);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.frosted-modal-disc:hover,
+.frosted-modal-disc:focus-visible {
+  transform: translate3d(0, -1px, 0) scale(1.04);
+  border-color: rgba(36, 19, 13, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 5px 12px -2px rgba(24, 10, 6, 0.14);
+}
+
+.frosted-modal-disc:active {
+  transform: scale(0.94);
+  transition-duration: 90ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .afripop-stage,
   .afripop-radial-glow,
-  .shop-pill-btn {
+  .chilled-cta-btn,
+  .chilled-cta-sheen::before,
+  .frosted-glass-btn,
+  .frosted-glass-btn::before,
+  .frosted-modal-disc {
     transition: none;
   }
+
+  .chilled-cta-btn::after,
+  .chilled-cta-btn:hover .chilled-cta-fizz-dot,
+  .chilled-cta-btn:focus-visible .chilled-cta-fizz-dot {
+    animation: none;
+  }
+
+  .chilled-cta-btn:hover,
+  .chilled-cta-btn:focus-visible,
+  .frosted-glass-btn:hover,
+  .frosted-glass-btn:focus-visible,
+  .frosted-modal-disc:hover,
+  .frosted-modal-disc:focus-visible {
+    transform: none;
+  }
 }
+
