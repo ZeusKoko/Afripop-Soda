@@ -93,7 +93,7 @@ npm run dev
 All product bottles and floating ingredient cutouts are organized per flavour under `public/assets/flavours/` as transparent `.webp` files so studio photography swaps require zero component changes:
 
 <details>
-<summary><strong>View full placeholder asset inventory (27 flavour files + brand logo & grain)</strong></summary>
+<summary><strong>View full asset inventory (28 flavour files + brand logo & grain)</strong></summary>
 
 ```text
 public/assets/
@@ -119,6 +119,7 @@ public/assets/
     │   ├── bottle.webp
     │   ├── ginger-root-1.webp
     │   ├── ginger-root-2.webp
+    │   ├── ginger-splash.webp
     │   ├── ice-cube.webp
     │   └── star-anise.webp
     ├── lemon-lime/
