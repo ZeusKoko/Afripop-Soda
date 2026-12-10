@@ -1,0 +1,6 @@
+{
+  "name": "Blendy — Real fruit smoothies",
+  "description": "Full-viewport product flavour slider hero for Blendy smoothies featuring Berry, Kiwi, Banana, and Strawberry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
