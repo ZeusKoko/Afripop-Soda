@@ -77,7 +77,7 @@ export function HeaderNav({
           className="pointer-events-auto relative inline-flex items-center rounded-lg focus-visible:outline-current transition-transform duration-200 hover:scale-[1.03]"
         >
           {/* Cropped frame matching 1920x1095 logo asset content bounds [27, 111, 1839, 718] */}
-          <span className="relative block h-[38px] w-[98px] sm:h-[46px] sm:w-[118px] min-[1024px]:h-[52px] min-[1024px]:w-[134px] overflow-hidden">
+          <span className="relative block h-[42px] w-[110px] sm:h-[50px] sm:w-[130px] min-[1024px]:h-[58px] min-[1024px]:w-[150px] overflow-hidden">
             <img
               src={BRAND_LOGO_SRC}
               alt="AfriPop Kenyan Craft Sodas"
